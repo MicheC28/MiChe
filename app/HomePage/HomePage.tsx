@@ -126,7 +126,7 @@ function HomePage({ className }: HomePageProps) {
         <div className="space-y-2 w-full">
           <div className="flex justify-between text-white">
             <span className="font-medium">Peak Rank:</span>
-            <span>{tetrioZenith?.peakRank ?? 'DA BEST'}</span>
+            <span>{roundStat(tetrioZenith?.peakRank, 2) ?? 'DA BEST'}</span>
           </div>
           <div className="flex justify-between text-white">
             <span className="font-medium">Altitude:</span>

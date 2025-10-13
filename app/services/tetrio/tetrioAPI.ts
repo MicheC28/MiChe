@@ -1,8 +1,11 @@
+'use server'
 import type TetrioZenithStats from "../../types/tetrioZenith";
 import type TetrioUserInfo from "../../types/tetrioUserInfo";
 import { use } from "react";
+
 export async function getTetrioZenithData() {
-  const url = `http://localhost:5270/api/Tetrio/zenith`;
+  const url = `${import.meta.env.VITE_BASE_URL}/api/Tetrio/zenith`;
+  console.log("TETR.IO API URL:", url);
 
   try {
     const response = await fetch(url);
@@ -35,7 +38,7 @@ export async function getTetrioZenithData() {
 
 
 export async function getTetrioUserData() {
-  const url = `http://localhost:5270/api/Tetrio/userinfo`;
+  const url = `${import.meta.env.VITE_BASE_URL}/api/Tetrio/userinfo`;
 
   try {
     const response = await fetch(url);
