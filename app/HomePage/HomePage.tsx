@@ -20,7 +20,6 @@ import MiChe_CityOfRoses from "../images/HomePage/MiChe_CityOfRoses_resized.jpg"
 import MiChe_ColourVision from "../images/HomePage/MiChe_ColourVision_resized.jpg";
 import MiChe_WallMount from "../images/HomePage/MiChe_Iteration1_Wall-Mount_resized.jpg";
 import { useEffect, useState } from "react";
-import T_piece from "../images/HomePage/t-piece.png";
 
 type HomePageProps = {
   className?: string;
