@@ -1,6 +1,10 @@
-import { useEffect } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { TypingAnimation } from "../../components/magicui/typing-animation";
+
+import{ getTetrioZenithData, getTetrioUserData}  from "../services/tetrio/tetrioAPI";
+
+import type TetrioZenithStats from "../types/tetrioZenith";
+import type TetrioUserInfo from "../types/tetrioUserInfo";
 
 import headshot from "../images/Socials/headshot.noback.png";
 import github_logo from "../images/Socials/github_logo.png";
@@ -15,14 +19,48 @@ import mappingviaroutes_project from "../images/HomePage/VIA_resized.png";
 import MiChe_CityOfRoses from "../images/HomePage/MiChe_CityOfRoses_resized.jpg";
 import MiChe_ColourVision from "../images/HomePage/MiChe_ColourVision_resized.jpg";
 import MiChe_WallMount from "../images/HomePage/MiChe_Iteration1_Wall-Mount_resized.jpg";
+import { useEffect, useState } from "react";
+import T_piece from "../images/HomePage/t-piece.png";
 
 type HomePageProps = {
   className?: string;
 };
 
+function roundStat(stat: any, precision: number) {
+  if (typeof stat === "number") {
+    return stat.toFixed(precision);
+  }
+  return stat;
+}
+
+function calculateLevel(xp: number | undefined): number | null {
+  if (xp === undefined) {
+    return null;
+  }
+  return (xp / 500) ** 0.6 + xp/5000 + 1;
+}
+
 function HomePage({ className }: HomePageProps) {
   const [techEmblaRef, techEmblaApi] = useEmblaCarousel({ loop: true });
   const [artEmblaRef, artEmblaApi] = useEmblaCarousel({ loop: true });
+  const [tetrioZenith, setTetrioZenith] = useState<TetrioZenithStats | null>(null);
+  const [tetrioUser, setTetrioUser] = useState<TetrioUserInfo | null>(null);
+
+
+  useEffect(() => {
+  async function fetchData() {
+    const username = "m28c"; // Replace with the desired TETR.IO username
+    const tetrioData = await getTetrioZenithData();
+    const tetrioUserData = await getTetrioUserData();
+    console.log("Fetched TETR.IO Data:", tetrioData);
+    console.log("Fetched TETR.IO User Data:", tetrioUserData);
+    setTetrioZenith(tetrioData); // Store data in state
+    setTetrioUser(tetrioUserData); // Store data in state
+
+  }
+
+  fetchData(); // ✅ Call it here
+}, []); //
 
   useEffect(() => {
     if (techEmblaApi) {
@@ -35,6 +73,8 @@ function HomePage({ className }: HomePageProps) {
       console.log(artEmblaApi.slideNodes()); // Access API
     }
   }, [artEmblaApi]);
+
+  
 
   return (
     <div>
@@ -74,6 +114,77 @@ function HomePage({ className }: HomePageProps) {
             </div>
           </div>
         </div>
+
+
+        <div className="flex flex-col justify-evenly items-center mx-10 md:mx-50 gap-y-5 bg-black/60 p-8 rounded-xl">
+  <div className="bg-black/60 p-6 mx-10 md:mx-50 rounded-xl w-full flex flex-col justify-center items-center shadow-lg">
+    <p className="text-xl text-emerald-200 text-center font-bold mb-2 tracking-wide">
+      My TETR.IO Stats
+    </p>
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
+      <div className="rounded-xl p-4 flex flex-col items-center shadow">
+        <p className="text-lg text-emerald-200 font-semibold mb-2">Zenith PB</p>
+        <div className="space-y-2 w-full">
+          <div className="flex justify-between text-white">
+            <span className="font-medium">Peak Rank:</span>
+            <span>{tetrioZenith?.peakRank ?? 'DA BEST'}</span>
+          </div>
+          <div className="flex justify-between text-white">
+            <span className="font-medium">Altitude:</span>
+            <span>{roundStat(tetrioZenith?.altitude, 1) ?? 'DA BEST'}</span>
+          </div>
+          <div className="flex justify-between text-white">
+            <span className="font-medium">Floor:</span>
+            <span>{tetrioZenith?.floorNumber ?? 'DA BEST'}</span>
+          </div>
+          <div className="flex justify-between text-white">
+            <span className="font-medium">Total Lines Cleared:</span>
+            <span>{tetrioZenith?.totalLinesCleared ?? 'DA BEST'}</span>
+          </div>
+          <div className="flex justify-between text-white">
+            <span className="font-medium">APM:</span>
+            <span>{roundStat(tetrioZenith?.apm, 3) ?? 'DA BEST'}</span>
+          </div>
+          <div className="flex justify-between text-white">
+            <span className="font-medium">PPS:</span>
+            <span>{roundStat(tetrioZenith?.pps, 3) ?? 'DA BEST'}</span>
+          </div>
+          <div className="flex justify-between text-white">
+            <span className="font-medium">VS Score:</span>
+            <span>{roundStat(tetrioZenith?.vsScore, 3) ?? 'DA BEST'}</span>
+          </div>
+          <div className="flex justify-between text-white">
+            <span className="font-medium">Garbage Sent / Received:</span>
+            <span>
+              {tetrioZenith?.garbageSent ?? 'DA BEST'} / {tetrioZenith?.garbageReceived ?? 'DA BEST'}
+            </span>
+          </div>
+        </div>
+      </div>
+      <div className=" rounded-xl p-4 flex flex-col items-center shadow">
+        <p className="text-lg text-emerald-200 font-semibold mb-2">Gameplay</p>
+        <div className="space-y-2 w-full">
+          <div className="flex justify-between text-white">
+            <span className="font-medium">Favourite Piece:</span>
+            <span>T PIECE 100%</span>
+          </div>
+
+          <div className="flex justify-between text-white">
+            <span className="font-medium">Level:</span> 
+            <span>{roundStat(calculateLevel(tetrioUser?.xp), 0) ?? 'DA BEST'}</span>
+          </div>
+          
+          <div className="flex justify-between text-white">
+            <span className="font-medium">XP:</span>
+            <span>{roundStat(tetrioUser?.xp, 3) ?? 'DA BEST'}</span>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
 
         <div className="flex flex-col md:justify-evenly items-center mx-10 md:mx-50 bg-black/60 p-8 rounded-xl gap-y-5">
           <div className="mx-10 bg-black/60 md:p-16 p-5 rounded-xl flex flex-col justify-evenly gap-y-5 w-full">
