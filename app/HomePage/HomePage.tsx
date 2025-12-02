@@ -10,6 +10,7 @@ import type TetrioZenithStats from "../types/tetrioZenith";
 import type TetrioUserInfo from "../types/tetrioUserInfo";
 
 import headshot from "../images/Socials/headshot.noback.png";
+import profile from "../images/HomePage/profile.png";
 import github_logo from "../images/Socials/github_logo.png";
 import linkedin_logo from "../images/Socials/linkedin-logo-png-2026.png";
 
@@ -19,15 +20,20 @@ import alertcase_project from "../images/HomePage/AlertCase2_resized.png";
 import windsorhousing_project from "../images/HomePage/windsor_resized.jpeg";
 import consoletetris_project from "../images/HomePage/tetris_resized.png";
 import mappingviaroutes_project from "../images/HomePage/VIA_resized.png";
-import MiChe_CityOfRoses from "../images/HomePage/MiChe_CityOfRoses_resized.jpg";
-import MiChe_ColourVision from "../images/HomePage/MiChe_ColourVision_resized.jpg";
-import MiChe_WallMount from "../images/HomePage/MiChe_Iteration1_Wall-Mount_resized.jpg";
+import MiChe_CityOfRoses from "../images/MiChe/MiChe_CityOfRoses.jpg";
+import MiChe_ColourVision from "../images/MiChe/MiChe_ColourVision.jpg";
+import MiChe_WallMount from "../images/MiChe/MiChe_Iteration1_Wall-Mount.jpg";
+import MiChe_Forgifting from "../images/MiChe/MiChe_Iteration1_For-Gifting.jpg";
+import MiChe_Lure from "../images/MiChe/MiChe_Iteration1_Lure.jpg";
+import MiChe_TemporaryInstance from "../images/MiChe/MiChe_Temporary-Instance.jpg";
+import MiChe_Minis from "../images/MiChe/MiChe_Mini_All.jpg";
+
 import { useEffect, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { TPiece } from "./R3F";
-import { useRef } from "react";
-import * as THREE from "three";
 import { OrbitControls, Outlines } from "@react-three/drei";
+import { GithubIcon, LinkedinIcon, ExternalLink, Cpu, Laptop, Paintbrush, Utensils, FlowerIcon} from "lucide-react";
+import {FloatingIcon} from "../components/FloatingIcon";
 
 type HomePageProps = {
   className?: string;
@@ -81,19 +87,63 @@ function HomePage({ className }: HomePageProps) {
     }
   }, [artEmblaApi]);
 
+
+  const projects = 
+  [
+    {name: "Rainy Riches", link: "/projects/rainyriches", description:"Money catching game in Processing5." ,img: RR_project, tags: ["Processing, Game Development"], externalLink: false},
+    {name: "Alerting Medication Case", link: "/projects/alertingmedicationcase", description: "ECE198 Design Studio Project. Auditory and visual alerts, utlizing STM32F401RE development board.",img: alertcase_project, tags: ["C, STM HAL"], externalLink:false},
+    {name: "Windsor Housing Prediction Model", link: "/projects/windsorhousing", description: "Machine Learning model to predict house prices in Windsor, Ontario.",img: windsorhousing_project, tags: ["Python, scikit-learn, Pandas, Matplotlib"], externalLink:true},
+    {name: "Mapping VIA Routes", link: "/projects/mappingviaroutes", description: "Visualizes VIA Rail routes across Canada.Maybing mapping all train routes will show me where my delayed train is.",img: mappingviaroutes_project, tags: ["Python, Pandas, matplotlib"], externalLink:true},
+    {name: "(C)onsole Tetris", link: "/projects/consoletetris", description: "Tetris game playable in the console using C.",img: consoletetris_project, tags: ["C, Game Development"], externalLink:true},
+  ]
+
+  const miChePieces = 
+  [
+    {name: "City of Roses", link: "/projects/miche_cityofroses", description:"Mixed Media on Wood, 2023", img: MiChe_CityOfRoses, tags: ["Individual Piece"]},
+    {name: "Colour Vision", link: "/projects/miche_colourvision", description: "Acrylic on Canvas, 2020 ", img: MiChe_ColourVision, tags: ["Individual Piece"]},
+    {name: "Wall-Mount", link: "/projects/miche_wallmount", description: "Acrylic and Ink Paper, 2023", img: MiChe_WallMount, tags: ["Iteration1 Collection"]},
+    {name: "Temporary Instance", link: "/projects/miche_temporaryinstance", description: "Acrylic on Paper, 2023", img: MiChe_TemporaryInstance, tags: ["Individual Piece"]},
+    {name: "For Gifting", link: "/projects/miche_forgifting", description: "Acrylic and Ink on Paper, 2023", img: MiChe_Forgifting, tags: ["Iteration1 Collection"]},
+    {name: "Lure", link: "/projects/miche_lure", description: "Acrylic and Gold Leaf on Cardboard, 2023", img: MiChe_Lure, tags: ["Iteration1 Collection"]},
+    {name: "Minis", link: "/projects/miche_minis", description: "From left to right: Shy Bloom, Exertion, Growth, Bundles. Acrylic on Paper, 2023", img: MiChe_Minis, tags: ["Minis Collection"]},
+  ]
+
+  const floatingIcons = 
+  [
+    // {icon: Cpu, angle: 180, radius: 400, delay: 0, color: "white", size: 50},
+    {icon: Utensils, angle: 200, radius: 350, delay: 0, color: "from-amber-300 to-orange-500", size: 50},
+    {icon: Laptop, angle: 270, radius: 200, delay: 0, color: "from-green-400 to-emerald-500", size: 50},
+    {icon: FlowerIcon, angle: 340, radius:350, delay: 0, color: "from-pink-300 to-rose-400", size: 50},
+    // {icon: Paintbrush, angle: 360, radius: 400, delay: 0, color: "white", size: 50},
+
+  ]
+
   return (
     <div>
       <div className="relative flex flex-col z-20 gap-y-5">
         <div className="md:h-15 h-20"></div>
 
-        <div className="flex flex-col justify-evenly items-center mx-10 md:mx-50 gap-y-5  bg-black/60 p-8 rounded-xl">
-          <div className=" bg-black/60 p-6  mx-10 md:mx-50 rounded-xl w-full flex flex-col justify-center items-center">
-            <div className="flex flex-col lg:flex-row justify-center items-center">
-              <img src={headshot} className="w-100" />
+            
+
+            <div className=" relative flex flex-col lg:flex-row justify-center items-center">
+              <img src={profile} className="w-100" />
+              {floatingIcons.map((iconProp) => (
+                <FloatingIcon 
+                  key={iconProp.angle}
+                  icon={iconProp.icon}
+                  angle={iconProp.angle}
+                  radius={iconProp.radius}
+                  delay={iconProp.delay}
+                  color={iconProp.color}
+                  size={iconProp.size}
+                />
+              )
+              )}
+
 
               <div className="md:w-90 flex flex-col justify-center gap-y-5">
                 <div className="flex flex-col">
-                  <TypingAnimation className="text-2xl text-rose-300 font-bold">
+                  <TypingAnimation className="text-4xl text-rose-300 font-bold">
                     Michelle Chen
                   </TypingAnimation>
                   <TypingAnimation className="text-white text-base">
@@ -103,270 +153,138 @@ function HomePage({ className }: HomePageProps) {
                 <div className="flex flex-row gap-x-5">
                   <a
                     href="somethere"
-                    className="border-4 border-teal-950 bg-teal-950 hover:border-emerald-200 hover:bg-emerald-200 p-2 rounded-xl transition duration-200 flex flex-row justify-center"
+                    className="border-4 border-teal-950 bg-teal-950 hover:border-emerald-200  p-2 rounded-xl transition duration-200 flex flex-row justify-center"
                   >
-                    <img src={linkedin_logo} className="homepage-social-icon" />
+                    {/* <img src={linkedin_logo} className="homepage-social-icon" /> */}
+                    <LinkedinIcon className="text-emerald-200"/>
                   </a>
 
                   <a
                     href="somethere"
-                    className="bg-teal-950 border-4 border-teal-950 hover:border-emerald-200 hover:bg-emerald-200 p-2 rounded-xl transition duration-200 flex flex-row justify-center"
+                    className="bg-teal-950 border-4 border-teal-950 hover:border-emerald-200  p-2 rounded-xl transition duration-200 flex flex-row justify-center"
                   >
-                    <img src={github_logo} className="homepage-social-icon" />
+                    {/* <img src={} className="homepage-social-icon" /> */}
+                    <GithubIcon className="text-emerald-200"/>
                   </a>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
 
-        <div className="flex flex-col justify-evenly mx-10 md:mx-50 gap-y-8 p-8 rounded-xl  bg-black/60">
-          <div className="bg-black/60 rounded-xl">
-            <p className="text-xl text-center text-emerald-200 p-4 rounded-xl font-bold">
+        <div className="h-20"></div>
+        
+              
+
+        <div className="mx-30">
+          
+            <p className="text-3xl text-emerald-200 rounded-xl font-bold py-10">
               Tech Projects
             </p>
-            <p className="text-md text-white text-center">
-              Check out{" "}
-              <a
-                href="/projects"
-                className="hover:text-emerald-200 italic underline"
-              >
-                Projects
-              </a>{" "}
-              tab to see more!
-            </p>
-            <br />
-
-            <div
-              className="embla__viewport rounded-xl cursor-grab"
-              ref={techEmblaRef}
-            >
-              <div className="embla__container ">
-                {/* <div className="embla__slide h-100 w-auto flex flex-row justify-center">
-                  <a
-                    href="/projects/rainyriches"
-                    className="homepage-carousel-link w-fit h-fit relative cursor-grab"
-                  >
-                    <img
-                      src={RR_project}
-                      className="w-auto h-auto rounded-xl"
-                    />
-                    <div className="absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-70 bg-black transition duration-300 hover:border-2 border-emerald-200 rounded-xl">
-                      <p className="text-white opacity-100 text-xl text-center ">
-                        Rainy Riches Game
-                      </p>
-                    </div>
-                  </a>
-                </div> */}
-
-                <div className="embla__slide h-100 w-auto flex flex-row justify-center ">
-                  <a
-                    href="/projects/alertingmedicationcase"
-                    className="homepage-carousel-link w-fit h-fit relative cursor-grab"
-                  >
-                    <img
-                      src={alertcase_project}
-                      className="w-auto h-auto rounded-xl"
-                    />
-
-                    <div className="absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-70 bg-black transition duration-300 hover:border-2 border-emerald-200 rounded-xl">
-                      <p className="text-white opacity-100 text-xl text-center ">
-                        Alerting Medication Case
-                      </p>
-                    </div>
-                  </a>
-                </div>
-
-                {/* <div className="embla__slide h-100 w-auto flex flex-row justify-center ">
-                  <a
-                    href="/projects/digitalclipboard"
-                    className="homepage-carousel-link w-fit h-fit relative cursor-grab"
-                  >
-                    <img
-                      src={clipboard_project}
-                      className="w-auto h-auto rounded-xl"
-                    />
-                    <div className="absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-70 bg-black transition duration-300 hover:border-2 border-emerald-200 rounded-xl">
-                      <p className="text-white opacity-100 text-xl text-center ">
-                        Digital Clipboard Extension
-                      </p>
-                    </div>
-                  </a>
-                </div> */}
-
-                <div className="embla__slide h-100 w-auto flex flex-row justify-center">
-                  <a
-                    href="/projects/windsorhousing"
-                    className="homepage-carousel-link w-fit h-fit relative cursor-grab"
-                  >
-                    <img
-                      src={windsorhousing_project}
-                      className="w-full xl h-auto p-0 rounded-xl"
-                    />
-
-                    <div className="absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-70 bg-black transition duration-300 hover:border-2 border-emerald-200 rounded-xl">
-                      <p className="text-white opacity-100 text-xl">
-                        Windsor Housing Predictor
-                      </p>
-                    </div>
-                  </a>
-                </div>
-
-                <div className="embla__slide h-100 w-auto flex flex-row justify-center">
-                  <a
-                    href="/projects/mappingviaroutes"
-                    className="homepage-carousel-link w-fit h-fit relative cursor-grab"
-                  >
-                    <img
-                      src={mappingviaroutes_project}
-                      className="w-full xl h-auto p-0 rounded-xl"
-                    />
-
-                    <div className="absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-70 bg-black transition duration-300 hover:border-2 border-emerald-200 rounded-xl">
-                      <p className="text-white opacity-100 text-xl">
-                        Mapping VIA Routes
-                      </p>
-                    </div>
-                  </a>
-                </div>
-
-                <div className="embla__slide h-100 w-auto flex flex-row justify-center">
-                  <a
-                    href="/projects/consoletetris"
-                    className="homepage-carousel-link w-fit h-fit relative cursor-grab"
-                  >
-                    <img
-                      src={consoletetris_project}
-                      className="w-full xl h-auto p-0 rounded-xl"
-                    />
-
-                    <div className="absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-70 bg-black transition duration-300 hover:border-2 border-emerald-200 rounded-xl">
-                      <p className="text-white opacity-100 text-xl">
-                        Console Tetris
-                      </p>
-                    </div>
-                  </a>
-                </div>
+            <div className="grid grid-flow-row grid-cols-2 gap-8 ">
+            {projects.map((project) => (
+              <div className="relative group">
+                 <div className="absolute w-full h-full p-15 z-0 group-hover:flex justify-center hidden items-center">
+                <div className="bg-emerald-300 w-full h-full blur-3xl"></div>
               </div>
-            </div>
-          </div>
-
-          <div className="bg-black/60 rounded-xl">
-            <p className="text-xl text-center text-rose-300 p-4 rounded-xl font-bold">
-              Art Projects
-            </p>
-            <p className="text-md text-center text-white  rounded-xl">
-              Check out{" "}
-              <a href="/miche" className=" hover:text-rose-300 underline">
-                MiChe
-              </a>{" "}
-              tab to see more!
-            </p>
-            <br />
-
-            <div
-              className="embla__viewport rounded-xl cursor-grab"
-              ref={artEmblaRef}
-            >
-              <div className="embla__container ">
-                <div className="embla__slide h-100 w-auto flex flex-row justify-center">
-                  <a
-                    href="/miche/"
-                    className="homepage-carousel-link w-fit h-fit relative cursor-grab"
-                  >
-                    <img
-                      src={MiChe_CityOfRoses}
-                      className="w-auto h-auto rounded-xl"
-                    />
-                    <div className="absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-70 bg-black transition duration-300 hover:border-2 border-rose-300 rounded-xl">
-                      <p className="text-white opacity-100 text-xl text-center italic ">
-                        City of Roses - 2023
-                      </p>
-                    </div>
-                  </a>
+             
+              <div className="bg-black/60 z-10 p-5 rounded-xl group-hover:scale-105 ring-0 group-hover:ring-2 ring-emerald-200/60  transition-transform duration-300 cursor-pointer h-full">
+                <div className="flex flex-row justify-between items-center mb-4">
+                  <p className="text-xl z-10 text-zinc-200 font-semibold mb-2">
+                    {project.name}
+                  </p>
+                  {project.externalLink && <ExternalLink className="text-zinc-400 hover:text-emerald-200 transition mb-2"/>}
                 </div>
-
-                <div className="embla__slide h-100 w-auto flex flex-row justify-center">
-                  <a
-                    href="/miche/"
-                    className="homepage-carousel-link w-fit h-fit relative cursor-grab"
-                  >
-                    <img
-                      src={MiChe_ColourVision}
-                      className="w-auto h-auto rounded-xl"
-                    />
-                    <div className="absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-70 bg-black transition duration-300 hover:border-2 border-rose-300 rounded-xl">
-                      <p className="text-white opacity-100 text-xl text-center italic ">
-                        Colour Vision - 2020
-                      </p>
-                    </div>
-                  </a>
-                </div>
-
-                <div className="embla__slide h-100 w-auto flex flex-row justify-center">
-                  <a
-                    href="/miche/"
-                    className="homepage-carousel-link w-fit h-fit relative cursor-grab"
-                  >
-                    <img
-                      src={MiChe_WallMount}
-                      className="w-auto h-auto rounded-xl"
-                    />
-                    <div className="absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-70 bg-black transition duration-300 hover:border-2 border-rose-300 rounded-xl">
-                      <p className="text-white opacity-100 text-xl text-center italic ">
-                        Wall Mount - 2023
-                      </p>
-                    </div>
-                  </a>
-                </div>
+                {project.tags.map((tag) => (
+                  <span className="inline-block bg-transparent text-emerald-200 border-emerald-200 border-2 text-xs px-2 py-1 rounded-full mr-2 mb-2">
+                    {tag}
+                  </span>
+                ))}
+                <p className="text-lg text-zinc-400 ">
+                  {project.description}
+                </p>
               </div>
+              </div>
+            ))}
+            
             </div>
-          </div>
         </div>
 
-        <div className="flex flex-col justify-evenly items-center mx-10 md:mx-50 gap-y-5 bg-black/60 p-8 rounded-xl">
-          <div className="bg-black/60 p-6 mx-10 md:mx-50 rounded-xl w-full flex flex-col justify-center items-center shadow-lg">
-            <p className="text-xl text-emerald-200 text-center font-bold mb-2 tracking-wide">
-              My TETR.IO Stats
+        <div className="h-20"></div>
+
+        <div className="mx-30">
+          
+            <p className="text-3xl text-rose-200 rounded-xl font-bold py-10">
+              MiChe Art Collection
             </p>
+            <div className="grid grid-flow-row grid-cols-2 gap-8 ">
+            {miChePieces.map((piece) => (
+              <div className="relative group">
+                 <div className="absolute w-full h-full p-15 z-0 group-hover:flex justify-center hidden items-center">
+                <div className="bg-rose-300 w-full h-full z-1 blur-3xl"></div>
+              </div>
+              <div className="bg-black/60 p-5 rounded-xl z-10 group-hover:scale-105 ring-0 group-hover:ring-2 ring-rose-300/60 transition-transform duration-300 shadow-lg cursor-pointer h-full">
+                <img src={piece.img} className="mb-2 rounded-xl z-10"/>                
+                <div className="flex flex-row justify-between items-center mb-2">
+                <p className="text-xl text-zinc-200 font-semibold">
+                  {piece.name}
+                </p>
+                </div>
+                {piece.tags.map((tag) => (
+                  <span className="inline-block bg-transparent text-rose-200 border-rose-200 border-2 text-xs px-2 py-1 rounded-full mr-2 mb-2">
+                    {tag}
+                  </span>
+                ))}
+                <p className="text-lg text-zinc-400 ">
+                  {piece.description}
+                </p>
+              </div>
+              </div>
+            ))}
+            </div>
+
+            <div className="h-20"></div>
+            <p className="text-3xl text-fuchsia-200 font-bold mb-2 tracking-wide">
+              TETR.IO Stats
+            </p>
+            <div className="grid grid-col-row grid-rows-2 ">
+       
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
-              <div className="rounded-xl p-4 flex flex-col items-center shadow">
-                <p className="text-lg text-emerald-200 font-semibold mb-2">
+              <div className="rounded-xl p-4 flex flex-col shadow">
+                <p className="text-lg text-fuchsia-200 font-semibold mb-2">
                   Zenith PB
                 </p>
                 <div className="space-y-2 w-full">
                   <div className="flex justify-between text-white">
                     <span className="font-medium">Peak Rank:</span>
                     <span>
-                      {roundStat(tetrioZenith?.peakRank, 2) ?? "DA BEST"}
+                      {roundStat(tetrioZenith?.peakRank, 2) ?? "Loading..."}
                     </span>
                   </div>
                   <div className="flex justify-between text-white">
                     <span className="font-medium">Altitude:</span>
                     <span>
-                      {roundStat(tetrioZenith?.altitude, 1) ?? "DA BEST"}
+                      {roundStat(tetrioZenith?.altitude, 1) ?? "Loading..."}
                     </span>
                   </div>
                   <div className="flex justify-between text-white">
                     <span className="font-medium">Floor:</span>
-                    <span>{tetrioZenith?.floorNumber ?? "DA BEST"}</span>
+                    <span>{tetrioZenith?.floorNumber ?? "Loading..."}</span>
                   </div>
                   <div className="flex justify-between text-white">
                     <span className="font-medium">Total Lines Cleared:</span>
-                    <span>{tetrioZenith?.totalLinesCleared ?? "DA BEST"}</span>
+                    <span>{tetrioZenith?.totalLinesCleared ?? "Loading..."}</span>
                   </div>
                   <div className="flex justify-between text-white">
                     <span className="font-medium">APM:</span>
-                    <span>{roundStat(tetrioZenith?.apm, 3) ?? "DA BEST"}</span>
+                    <span>{roundStat(tetrioZenith?.apm, 3) ?? "Loading..."}</span>
                   </div>
                   <div className="flex justify-between text-white">
                     <span className="font-medium">PPS:</span>
-                    <span>{roundStat(tetrioZenith?.pps, 3) ?? "DA BEST"}</span>
+                    <span>{roundStat(tetrioZenith?.pps, 3) ?? "Loading..."}</span>
                   </div>
                   <div className="flex justify-between text-white">
                     <span className="font-medium">VS Score:</span>
                     <span>
-                      {roundStat(tetrioZenith?.vsScore, 3) ?? "DA BEST"}
+                      {roundStat(tetrioZenith?.vsScore, 3) ?? "Loading..."}
                     </span>
                   </div>
                   <div className="flex justify-between text-white">
@@ -374,23 +292,25 @@ function HomePage({ className }: HomePageProps) {
                       Garbage Sent / Received:
                     </span>
                     <span>
-                      {tetrioZenith?.garbageSent ?? "DA BEST"} /{" "}
-                      {tetrioZenith?.garbageReceived ?? "DA BEST"}
+                      {tetrioZenith ? `${tetrioZenith.garbageSent} / ${tetrioZenith.garbageReceived }` : "Loading..."}
                     </span>
+                  </div>
+                  <div className="flex justify-between text-white">
+                    <span className="font-medium">Overall Level:</span>
+                    <span>
+                      {roundStat(calculateLevel(tetrioUser?.xp), 0) ??
+                        "Loading..."}
+                    </span>
+                  </div>
+
+                  <div className="flex justify-between text-white">
+                    <span className="font-medium">Overall XP:</span>
+                    <span>{roundStat(tetrioUser?.xp, 3) ?? "Loading..."}</span>
                   </div>
                 </div>
               </div>
               <div className=" rounded-xl p-4 flex flex-col items-center shadow">
-                <p className="text-lg text-emerald-200 font-semibold mb-2">
-                  Gameplay
-                </p>
-                <div className="space-y-2 w-full">
-                  <div className="flex justify-between text-white">
-                    <span className="font-medium">Favourite Piece:</span>
-                    <span>T PIECE 100%</span>
-                  </div>
-
-                  <div>
+                 
                     <Canvas>
                       <directionalLight
                         color="white"
@@ -402,106 +322,13 @@ function HomePage({ className }: HomePageProps) {
                       <TPiece />
                       <OrbitControls />
                     </Canvas>
-                  </div>
-
-                  <div className="flex justify-between text-white">
-                    <span className="font-medium">Level:</span>
-                    <span>
-                      {roundStat(calculateLevel(tetrioUser?.xp), 0) ??
-                        "DA BEST"}
-                    </span>
-                  </div>
-
-                  <div className="flex justify-between text-white">
-                    <span className="font-medium">XP:</span>
-                    <span>{roundStat(tetrioUser?.xp, 3) ?? "DA BEST"}</span>
-                  </div>
-                </div>
+               
               </div>
             </div>
           </div>
         </div>
 
-        <div className="flex flex-col md:justify-evenly items-center mx-10 md:mx-50 bg-black/60 p-8 rounded-xl gap-y-5">
-          <div className="mx-10 bg-black/60 md:p-16 p-5 rounded-xl flex flex-col justify-evenly gap-y-5 w-full">
-            <p className="text-xl text-emerald-200 text-center font-bold">
-              Work Experience
-            </p>
-
-            <ol className="relative border-s border-teal-900 dark:border-emerald-200">
-              <li className="mb-10 ms-4">
-                <div className="absolute w-3 h-3 bg-emerald-200 rounded-full mt-1.5 -start-1.5 border border-teal-900"></div>
-                <time className="mb-1 text-sm font-normal leading-none text-emerald-200">
-                  Jan-Apr 2025
-                </time>
-                <h3 className="text-lg font-semibold text-white">
-                  Software Developer Co-op @ Rocket Innovation Studio
-                </h3>
-                <p className="mb-4 text-base font-normal text-gray-500 dark:text-gray-400">
-                  Worked on backend development using C# and ASP.NET Core.
-                  Implemented JWT authentication and custom role-based access
-                  control with Auth0. Refactored API endpoints to use async
-                  programming and updated 20+ comprehensive unit tests using
-                  MSTest, xUnit, and NSubstitute. Participated in simple and
-                  blue-green production deployments with CI/CD pipelines in
-                  Azure DevOps while collaborating in an Agile environment.
-                </p>
-              </li>
-              <li className="mb-10 ms-4">
-                <div className="absolute w-3 h-3 bg-emerald-200 rounded-full mt-1.5 -start-1.5 border border-teal-900"></div>
-                <time className="mb-1 text-sm font-normal leading-none text-emerald-200">
-                  May-Aug 2024
-                </time>
-                <h3 className="text-lg font-semibold text-white">
-                  Research Assistant @ Pearl Sullivan Engineering IDEAs Clinic
-                </h3>
-                <p className="mb-4 text-base font-normal text-gray-500 dark:text-gray-400">
-                  Designed and implemented real-time audio signal processing
-                  systems using STM32 microcontrollers, utilizing ADC with DMA,
-                  timers, and I2C to capture and transmit microphone signals.
-                  Handled and processed large-scale sensor data streams using
-                  Pandas and Matplotlib, applying low-pass and moving average
-                  filters to denoise live data with 80% noise reduction.
-                </p>
-              </li>
-              <li className="ms-4">
-                <div className="absolute w-3 h-3 bg-emerald-200 rounded-full mt-1.5 -start-1.5 border border-teal-900"></div>
-                <time className="mb-1 text-sm font-normal leading-none text-emerald-200">
-                  Jun-Aug 2022
-                </time>
-                <h3 className="text-lg font-semibold text-white">
-                  Line Cook @ Boston Pizza
-                </h3>
-                <p className="mb-4 text-base font-normal text-gray-500 dark:text-gray-400">
-                  Played Papa's Pizzeria IRL.
-                </p>
-              </li>
-            </ol>
-          </div>
-
-          <div className="mx-10 bg-black/60 md:p-16 p-5 rounded-xl flex flex-col justify-evenly gap-y-5 w-full">
-            <p className="text-xl text-emerald-200 text-center font-bold">
-              Skills
-            </p>
-
-            <ul className="list-disc list-inside text-white break-words block text-wrap">
-              <li className="break-words whitespace-normal">
-                <b>Languages</b>: C++, C#, Python, HTML/CSS,
-                Javascript/Typescript, SQL, RISC-V, MatLab
-              </li>
-              <li className="break-words whitespace-normal">
-                <b>Libraries/Frameworks</b>: ASP.NET, React.js, Angular.js,
-                Tailwind CSS, Flowbite, MagicUI, scikit-learn, Pandas,
-                Matplotlib{" "}
-              </li>
-              <li className="break-words whitespace-normal">
-                <b>Firmware</b>: STM, Arduino, I2C, ADC/DAC, DMA
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div className="h-15"></div>
+        
       </div>
     </div>
   );

@@ -52,14 +52,14 @@ export default function App() {
 
       <FlickeringGrid
         className="absolute inset-0 z-0"
-        squareSize={8}
+        squareSize={35}
         gridGap={5}
-        color="#48b3a4"
+        // color="#022f2e"
         maxOpacity={0.4}
-        flickerChance={0.2}
+        flickerChance={0.05}
       />
 
-      <NavBar />
+      {/* <NavBar /> */}
 
       <Outlet />
     </div>

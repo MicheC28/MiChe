@@ -1,6 +1,6 @@
 function NavBar() {
   return (
-    <nav className="bg-teal-700 fixed w-full top-0 start-0 border-b border-teal-900  z-30">
+    <nav className="bg-emerald-900 fixed w-full top-0 start-0 border-b border-teal-900  z-30">
       <div className="max-w-screen flex flex-row md:flex-wrap items-center justify-between mx-auto p-4">
         <a
           href="/"
