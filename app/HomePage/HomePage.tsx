@@ -92,10 +92,12 @@ function HomePage({ className }: HomePageProps) {
   [
     {name: "Rainy Riches", link: "/projects/rainyriches", description:"Money catching game in Processing5." ,img: RR_project, tags: ["Processing, Game Development"], externalLink: false},
     {name: "Alerting Medication Case", link: "/projects/alertingmedicationcase", description: "ECE198 Design Studio Project. Auditory and visual alerts, utlizing STM32F401RE development board.",img: alertcase_project, tags: ["C, STM HAL"], externalLink:false},
-    {name: "Windsor Housing Prediction Model", link: "/projects/windsorhousing", description: "Machine Learning model to predict house prices in Windsor, Ontario.",img: windsorhousing_project, tags: ["Python, scikit-learn, Pandas, Matplotlib"], externalLink:true},
-    {name: "Mapping VIA Routes", link: "/projects/mappingviaroutes", description: "Visualizes VIA Rail routes across Canada.Maybing mapping all train routes will show me where my delayed train is.",img: mappingviaroutes_project, tags: ["Python, Pandas, matplotlib"], externalLink:true},
-    {name: "(C)onsole Tetris", link: "/projects/consoletetris", description: "Tetris game playable in the console using C.",img: consoletetris_project, tags: ["C, Game Development"], externalLink:true},
+    {name: "Windsor Housing Prediction Model", link: "https://github.com/MicheC28/Windsor-Housing-Predictor", description: "Machine Learning model to predict house prices in Windsor, Ontario.",img: windsorhousing_project, tags: ["Python, scikit-learn, Pandas, Matplotlib"], externalLink:true},
+    {name: "Mapping VIA Routes", link: "https://github.com/MicheC28/MappingVIARoutes", description: "Visualizes VIA Rail routes across Canada.Maybing mapping all train routes will show me where my delayed train is.",img: mappingviaroutes_project, tags: ["Python, Pandas, matplotlib"], externalLink:true},
+    {name: "(C)onsole Tetris", link: "https://github.com/MicheC28/Tetris-C", description: "Tetris game playable in the console using C.",img: consoletetris_project, tags: ["C, Game Development"], externalLink:true},
+    {name: "Quantitative Stock Analysis", link: "https://github.com/MicheC28/QuantitativeStockAnalysis", description: "Analyzing stock data using various statistical metrics and predict future stock prices using regression analysis.",img: null, tags: ["Python, Pandas, NumPy, Matplotlib"], externalLink:true},
   ]
+
 
   const miChePieces = 
   [
@@ -152,7 +154,7 @@ function HomePage({ className }: HomePageProps) {
                 </div>
                 <div className="flex flex-row gap-x-5">
                   <a
-                    href="somethere"
+                    href="www.linkedin.com/in/michelle-chen--"
                     className="border-4 border-teal-950 bg-teal-950 hover:border-emerald-200  p-2 rounded-xl transition duration-200 flex flex-row justify-center"
                   >
                     {/* <img src={linkedin_logo} className="homepage-social-icon" /> */}
@@ -160,7 +162,7 @@ function HomePage({ className }: HomePageProps) {
                   </a>
 
                   <a
-                    href="somethere"
+                    href="https://github.com/MicheC28"
                     className="bg-teal-950 border-4 border-teal-950 hover:border-emerald-200  p-2 rounded-xl transition duration-200 flex flex-row justify-center"
                   >
                     {/* <img src={} className="homepage-social-icon" /> */}
@@ -174,13 +176,13 @@ function HomePage({ className }: HomePageProps) {
         
               
 
-        <div className="mx-30">
+        <div className="md:mx-40 mx-10">
           
             <p className="text-3xl text-emerald-200 rounded-xl font-bold py-10">
               Tech Projects
             </p>
-            <div className="grid grid-flow-row grid-cols-2 gap-8 ">
-            {projects.map((project) => (
+            <div className="grid grid-flow-row md:grid-cols-2 grid-cols-1 gap-8 ">
+            {projects.reverse().map((project) => (
               <div className="relative group">
                  <div className="absolute w-full h-full p-15 z-0 group-hover:flex justify-center hidden items-center">
                 <div className="bg-emerald-300 w-full h-full blur-3xl"></div>
@@ -191,7 +193,7 @@ function HomePage({ className }: HomePageProps) {
                   <p className="text-xl z-10 text-zinc-200 font-semibold mb-2">
                     {project.name}
                   </p>
-                  {project.externalLink && <ExternalLink className="text-zinc-400 hover:text-emerald-200 transition mb-2"/>}
+                  {project.externalLink && <a href={project.link}><ExternalLink className="text-zinc-400 hover:text-emerald-200 transition mb-2"/></a>}
                 </div>
                 {project.tags.map((tag) => (
                   <span className="inline-block bg-transparent text-emerald-200 border-emerald-200 border-2 text-xs px-2 py-1 rounded-full mr-2 mb-2">
@@ -210,12 +212,12 @@ function HomePage({ className }: HomePageProps) {
 
         <div className="h-20"></div>
 
-        <div className="mx-30">
+        <div className="md:mx-40 mx-5">
           
             <p className="text-3xl text-rose-200 rounded-xl font-bold py-10">
               MiChe Art Collection
             </p>
-            <div className="grid grid-flow-row grid-cols-2 gap-8 ">
+            <div className="grid grid-flow-row md:grid-cols-2 grid-cols-1fix gap-8 ">
             {miChePieces.map((piece) => (
               <div className="relative group">
                  <div className="absolute w-full h-full p-15 z-0 group-hover:flex justify-center hidden items-center">
@@ -241,92 +243,10 @@ function HomePage({ className }: HomePageProps) {
             ))}
             </div>
 
-            <div className="h-20"></div>
-            <p className="text-3xl text-fuchsia-200 font-bold mb-2 tracking-wide">
-              TETR.IO Stats
-            </p>
-            <div className="grid grid-col-row grid-rows-2 ">
-       
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
-              <div className="rounded-xl p-4 flex flex-col shadow">
-                <p className="text-lg text-fuchsia-200 font-semibold mb-2">
-                  Zenith PB
-                </p>
-                <div className="space-y-2 w-full">
-                  <div className="flex justify-between text-white">
-                    <span className="font-medium">Peak Rank:</span>
-                    <span>
-                      {roundStat(tetrioZenith?.peakRank, 2) ?? "Loading..."}
-                    </span>
-                  </div>
-                  <div className="flex justify-between text-white">
-                    <span className="font-medium">Altitude:</span>
-                    <span>
-                      {roundStat(tetrioZenith?.altitude, 1) ?? "Loading..."}
-                    </span>
-                  </div>
-                  <div className="flex justify-between text-white">
-                    <span className="font-medium">Floor:</span>
-                    <span>{tetrioZenith?.floorNumber ?? "Loading..."}</span>
-                  </div>
-                  <div className="flex justify-between text-white">
-                    <span className="font-medium">Total Lines Cleared:</span>
-                    <span>{tetrioZenith?.totalLinesCleared ?? "Loading..."}</span>
-                  </div>
-                  <div className="flex justify-between text-white">
-                    <span className="font-medium">APM:</span>
-                    <span>{roundStat(tetrioZenith?.apm, 3) ?? "Loading..."}</span>
-                  </div>
-                  <div className="flex justify-between text-white">
-                    <span className="font-medium">PPS:</span>
-                    <span>{roundStat(tetrioZenith?.pps, 3) ?? "Loading..."}</span>
-                  </div>
-                  <div className="flex justify-between text-white">
-                    <span className="font-medium">VS Score:</span>
-                    <span>
-                      {roundStat(tetrioZenith?.vsScore, 3) ?? "Loading..."}
-                    </span>
-                  </div>
-                  <div className="flex justify-between text-white">
-                    <span className="font-medium">
-                      Garbage Sent / Received:
-                    </span>
-                    <span>
-                      {tetrioZenith ? `${tetrioZenith.garbageSent} / ${tetrioZenith.garbageReceived }` : "Loading..."}
-                    </span>
-                  </div>
-                  <div className="flex justify-between text-white">
-                    <span className="font-medium">Overall Level:</span>
-                    <span>
-                      {roundStat(calculateLevel(tetrioUser?.xp), 0) ??
-                        "Loading..."}
-                    </span>
-                  </div>
-
-                  <div className="flex justify-between text-white">
-                    <span className="font-medium">Overall XP:</span>
-                    <span>{roundStat(tetrioUser?.xp, 3) ?? "Loading..."}</span>
-                  </div>
-                </div>
-              </div>
-              <div className=" rounded-xl p-4 flex flex-col items-center shadow">
-                 
-                    <Canvas>
-                      <directionalLight
-                        color="white"
-                        position={[0, 3, 5]}
-                        intensity={1}
-                      />
-                      <ambientLight intensity={0.8} />
-
-                      <TPiece />
-                      <OrbitControls />
-                    </Canvas>
-               
-              </div>
-            </div>
-          </div>
+            
         </div>
+
+        <div className="h-20"></div>
 
         
       </div>
